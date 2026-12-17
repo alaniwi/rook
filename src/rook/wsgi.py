@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from werkzeug.middleware.shared_data import SharedDataMiddleware
 
 from pywps.app.Service import Service
 
@@ -29,4 +30,4 @@ def create_app(cfgfiles: list[str] | None = None) -> Service:
     return service
 
 
-application = create_app()
+application = SharedDataMiddleware(create_app(), {"/outputs": "/tmp"})
