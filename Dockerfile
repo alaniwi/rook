@@ -24,6 +24,11 @@ COPY . /code
 # Install Rook and its PyPI-only dependencies on top of the Conda environment
 RUN python -m pip install .
 
+# Copy test data and config file to point to it
+COPY mini-esgf-data/test_data /data
+COPY rook-local.ini /etc/
+ENV ROOCS_CONFIG=/etc/rook-local.ini
+
 # Start WPS service on port 5000 on 0.0.0.0
 EXPOSE 5000
 
